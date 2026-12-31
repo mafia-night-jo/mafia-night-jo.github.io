@@ -433,6 +433,8 @@ try{Object.assign(me,JSON.parse(localStorage.getItem('mafia-me')))}catch(e){}
 const save=()=>{try{localStorage.setItem('mafia-me',JSON.stringify(me))}catch(e){}};me.key=me.key||Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);save();
 if(me.v!==2){me.v=2;me.skins=[0];me.skin=0;save()}
 me.items=me.items||[];me.cos=me.cos||{f:0,g:0,t:-1};if(me.pv!==3){me.pv=3;me.claimed=[];save()}
+// حساب صاحب اللعبة: كل شي مفتوح
+if(me.id==='b8xmifs9jz'){me.coins=Math.max(me.coins,100000);me.stars=Math.max(me.stars,200);me.cards=Math.max(me.cards|0,10);me.owned=STICKERS.map((x,k)=>k);me.skins=SKINS.map((x,k)=>k);me.items=[...new Set([...me.items,...PRIZES.filter(p=>typeof p==='string'&&!'kxn'.includes(p[0]))])];me.claimed=PRIZES.map((p,i)=>p?i:-1).filter(i=>i>=0);save()}
 const tier=()=>TIERS.find(t=>me.points>=t[0])[1];
 const wallet=()=>`<div class="card wallet"><b>${tier()}</b><span>⭐ ${me.points}</span><span>🪙 ${me.coins}</span></div>`;
 // تسجيل دخول مخفي (Firebase Anonymous)
